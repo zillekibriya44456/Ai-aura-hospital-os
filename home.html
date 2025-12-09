@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z.K Hospital | Advanced AI Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2.3">
+    <style>
+        /* Landing Page Specific Overrides */
+        body {
+            height: auto;
+            overflow-y: auto;
+            background: white;
+            display: block;
+            /* Override flex from app-container */
+        }
+
+        /* Navbar */
+        .landing-nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            padding: 16px 32px;
+            border-radius: 100px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links-public {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links-public a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links-public a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .landing-hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e0e7ff;
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(40px, 5vw, 64px);
+            line-height: 1.1;
+            background: linear-gradient(135deg, #1e293b 0%, #4f46e5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-desc {
+            font-size: 20px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary-landing {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-outline-landing {
+            background: white;
+            color: var(--secondary);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Sections */
+        .landing-section {
+            padding: 100px 20px;
+        }
+
+        .bg-gray {
+            background: #f8fafc;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--secondary);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #eff6ff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        /* Doctors Grid */
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doc-img-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 40px;
+        }
+
+        .doctor-info h3 {
+            margin: 15px 0 5px;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        .landing-footer {
+            background: #1e293b;
+            color: white;
+            padding: 80px 20px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nav -->
+    <nav class="landing-nav">
+        <div class="nav-logo">
+            <i class="fas fa-heart-pulse"></i> Z.K Hospital
+        </div>
+        <ul class="nav-links-public">
+            <li><a href="#">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#doctors">Specialists</a></li>
+            <li><a href="login.html" style="color:var(--primary); font-weight:700;">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="landing-hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-sparkles"></i> Powered by Gemini AI</div>
+            <h1 class="hero-title">Healthcare Reimagined<br>with Artificial Intelligence</h1>
+            <p class="hero-desc">Experience the future of medicine with Z.K Hospital. Our AI-driven operating system
+                ensures precision diagnoses, instant triage, and world-class care.</p>
+
+            <div class="cta-group">
+                <a href="login.html?type=patient" class="btn-large btn-primary-landing">
+                    Enter Patient Portal <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="login.html?type=staff" class="btn-large btn-outline-landing">
+                    Staff Dashboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="landing-section bg-gray" id="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>System Capabilities</h2>
+                <p style="color:var(--text-muted);">A fully integrated ecosystem designed to save lives.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-clock"></i></div>
+                    <h3>Smart Triage</h3>
+                    <p style="color:#64748b; margin-top:12px; line-height:1.6;">Instant AI analysis of symptoms to
+                        prioritize critical cases and reduce waiting times by 40%.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Intelligent Allocation</h3>
+                    <p style="color:#64748b; margin-top:12px; line-height:1.6;">Context-aware bed management that
+                        matches patient needs with specific room capabilities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+                    <h3>Doctor Workbench</h3>
+                    <p style="color:#64748b; margin-top:12px; line-height:1.6;">AI co-pilot for clinicians, generating
+                        discharge summaries and clinical notes in seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors -->
+    <section class="landing-section" id="doctors">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Our Specialists</h2>
+                <p style="color:var(--text-muted);">World-class experts powered by next-gen technology.</p>
+            </div>
+
+            <div class="doctor-grid">
+                <!-- Doc 1 -->
+                <div class="doctor-card">
+                    <div class="doc-img-placeholder"><i class="fas fa-user-doctor"></i></div>
+                    <div class="doctor-info" style="padding: 20px;">
+                        <h3>Dr. Sarah Connor</h3>
+                        <p style="color:var(--primary); font-size:14px; font-weight:600;">Chief of Cardiology</p>
+                        <p style="color:#64748b; font-size:13px; margin-top:10px;">20 Years Experience • Yale Graduate
+                        </p>
+                    </div>
+                </div>
+                <!-- Doc 2 -->
+                <div class="doctor-card">
+                    <div class="doc-img-placeholder"><i class="fas fa-user-nurse"></i></div>
+                    <div class="doctor-info" style="padding: 20px;">
+                        <h3>Dr. James Wilson</h3>
+                        <p style="color:var(--primary); font-size:14px; font-weight:600;">Head of Neurology</p>
+                        <p style="color:#64748b; font-size:13px; margin-top:10px;">15 Years Experience • Johns Hopkins
+                        </p>
+                    </div>
+                </div>
+                <!-- Doc 3 -->
+                <div class="doctor-card">
+                    <div class="doc-img-placeholder"><i class="fas fa-stethoscope"></i></div>
+                    <div class="doctor-info" style="padding: 20px;">
+                        <h3>Dr. Emily Clarke</h3>
+                        <p style="color:var(--primary); font-size:14px; font-weight:600;">Pediatrics Lead</p>
+                        <p style="color:#64748b; font-size:13px; margin-top:10px;">12 Years Experience • Stanford Med
+                        </p>
+                    </div>
+                </div>
+                <!-- Doc 4 -->
+                <div class="doctor-card">
+                    <div class="doc-img-placeholder"><i class="fas fa-microscope"></i></div>
+                    <div class="doctor-info" style="padding: 20px;">
+                        <h3>Dr. Alan Grant</h3>
+                        <p style="color:var(--primary); font-size:14px; font-weight:600;">Diagnostic Imaging</p>
+                        <p style="color:#64748b; font-size:13px; margin-top:10px;">18 Years Experience • Harvard</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Stats -->
+    <section class="landing-section bg-gray">
+        <div class="section-container">
+            <div style="background:var(--primary); color:white; border-radius:30px; padding:60px; text-align:center;">
+                <h2 style="font-size:32px; margin-bottom:20px;">Trusted by 50,000+ Patients</h2>
+                <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:40px;">
+                    <div>
+                        <div style="font-size:40px; font-weight:700;">98%</div>
+                        <div style="opacity:0.8;">Survival Rate</div>
+                    </div>
+                    <div>
+                        <div style="font-size:40px; font-weight:700;">12min</div>
+                        <div style="opacity:0.8;">Avg Wait Time</div>
+                    </div>
+                    <div>
+                        <div style="font-size:40px; font-weight:700;">24/7</div>
+                        <div style="opacity:0.8;">AI Monitoring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div
+                    style="display:flex; align-items:center; gap:10px; font-size:20px; font-weight:700; margin-bottom:20px;">
+                    <i class="fas fa-heart-pulse"></i> Z.K Hospital
+                </div>
+                <p style="color:#94a3b8; line-height:1.6;">Advanced healthcare powered by artificial intelligence and
+                    human compassion.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Departments</h4>
+                <ul>
+                    <li><a href="#">Cardiology</a></li>
+                    <li><a href="#">Neurology</a></li>
+                    <li><a href="#">Pediatrics</a></li>
+                    <li><a href="#">Surgery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="login.html?type=patient">Patient Portal</a></li>
+                    <li><a href="login.html?type=staff">Staff Login</a></li>
+                    <li><a href="#doctors">Find a Doctor</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="#">+1 (555) 123-4567</a></li>
+                    <li><a href="#">help@zkhospital.com</a></li>
+                    <li><a href="#">123 Health Ave, NY</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Z.K Hospital. All rights reserved. Powered by Gemini.
+        </div>
+    </footer>
+
+</body>
+
+</html>

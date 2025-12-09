@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' 'unsafe-inline' 'unsafe-eval' https://fonts.googleapis.com https://fonts.gstatic.com https://generativelanguage.googleapis.com; img-src 'self' data: https:;">
+    <title>Aura Hospital OS</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="styles.css?v=2.2">
+</head>
+
+<body>
+
+
+    <div class="app-container" id="main-app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fas fa-heart-pulse logo-icon"></i>
+                <div>
+                    <h1>Z.K Hospital</h1>
+                    <span class="version">v2.2 Debug</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="dashboard-view">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </li>
+                <li class="nav-item" data-target="triage-view">
+                    <i class="fas fa-user-clock"></i> Smart Triage
+                </li>
+                <li class="nav-item" data-target="allocation-view">
+                    <i class="fas fa-bed"></i> Bed Allocation
+                </li>
+                <li class="nav-item" data-target="doctor-view">
+                    <i class="fas fa-user-md"></i> Doctor Workbench
+                </li>
+                <!--
+                <li class="nav-item" data-target="billing-view">
+                    <i class="fas fa-file-invoice-dollar"></i> Billing & Discharge
+                </li>
+                -->
+                <li class="nav-item" data-target="patient-portal-view">
+                    <i class="fas fa-mobile-alt"></i> Patient Portal
+                </li>
+                <li class="nav-item" data-target="admin-view">
+                    <i class="fas fa-user-cog"></i> Admin & Data
+                </li>
+                <li class="nav-item" data-target="appointments-view">
+                    <i class="fas fa-calendar-alt"></i> Appointments
+                </li>
+                <li class="nav-item" data-target="map-view">
+                    <i class="fas fa-map-marked-alt"></i> Live Map
+                </li>
+            </ul>
+
+            <div class="user-profile">
+                <div class="avatar">DA</div>
+                <div class="info">
+                    <span class="name">Dr. Zille Kibriya</span>
+                    <span class="role">Chief Architect</span>
+                </div>
+                <button id="btn-logout" title="Logout"
+                    style="background:none; border:none; color:#cbd5e1; cursor:pointer; margin-left:auto;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+
+            <div class="privacy-toggle-container">
+                <label class="switch">
+                    <input type="checkbox" id="privacy-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="label-text">Privacy Mode (Demo)</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-bar">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span class="status-text">AI Neural Engine: <strong
+                            style="color:var(--success)">ONLINE</strong></span>
+                </div>
+            </header>
+
+            <!-- CONTEXT HERO SECTION (New) -->
+            <div id="hero-section" class="hero-container">
+                <div class="hero-overlay"></div>
+                <img id="hero-image" src="" alt="Hospital Context">
+                <div class="hero-text">
+                    <h1 id="hero-title">Welcome to Aura</h1>
+                    <p id="hero-subtitle">Advanced AI Healthcare System</p>
+                </div>
+            </div>
+
+            <!-- Views Container -->
+            <div class="views-wrapper">
+
+                <!-- VIEW 1: DASHBOARD (Summary) -->
+                <section id="dashboard-view" class="view active-view">
+                    <div class="dashboard-grid">
+                        <div class="card stat-card">
+                            <i class="fas fa-users text-blue-500"></i>
+                            <div class="stat-info">
+                                <h3>Total Patients</h3>
+                                <p id="stat-total-patients">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <i class="fas fa-exclamation-circle text-red-500"></i>
+                            <div class="stat-info">
+                                <h3>Critical Triage</h3>
+                                <p id="stat-critical-patients">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <i class="fas fa-procedures text-green-500"></i>
+                            <div class="stat-info">
+                                <h3>Available Beds</h3>
+                                <p id="stat-available-beds">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-stats-row" style="display:flex; gap:20px; margin: 20px 0;">
+                        <div class="stat-bubble">
+                            <strong>350</strong> Total Beds
+                        </div>
+                        <div class="stat-bubble">
+                            <strong>20+</strong> Specialists
+                        </div>
+                        <div class="stat-bubble">
+                            <strong>24/7</strong> Emergency
+                        </div>
+                    </div>
+
+
+                    <h4 style="margin-top: 30px; margin-bottom: 15px;">System Capabilities & Architecture</h4>
+                    <div id="about-features-container"
+                        style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <h4 style="margin-top: 30px; margin-bottom: 15px;">World-Class Facilities</h4>
+                    <div id="about-facilities-grid"
+                        style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 30px;">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <h4>Meet Our Specialists</h4>
+
+                    <div class="mt-8">
+                        <h3 class="font-bold text-gray-700 mb-4">Analytics Overview</h3>
+                        <div id="analytics-charts">
+                            <!-- JS Charts Render Here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: ADMIN -->
+                <section id="admin-view" class="view">
+                    <div class="panel">
+                        <h3><i class="fas fa-user-md"></i> Doctor Management</h3>
+                        <div class="mb-4 flex gap-2">
+                            <form id="admin-add-doctor-form" class="flex gap-2 w-full">
+                                <input type="text" id="doc-name-input" placeholder="Dr. Name"
+                                    class="border p-2 rounded flex-1" required>
+                                <input type="text" id="doc-specialty-input" placeholder="Specialty"
+                                    class="border p-2 rounded flex-1" required>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add</button>
+                            </form>
+                        </div>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100 uppercase text-xs text-gray-500">
+                                    <th class="p-3">Name</th>
+                                    <th class="p-3">Specialty</th>
+                                    <th class="p-3">Status</th>
+                                    <th class="p-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-doctor-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW: APPOINTMENTS -->
+                <section id="appointments-view" class="view">
+                    <div class="split-layout">
+                        <div class="panel">
+                            <h3><i class="fas fa-calendar-plus"></i> Book Appointment</h3>
+                            <form id="booking-form">
+                                <div class="form-group">
+                                    <label>Patient Name</label>
+                                    <input type="text" id="booking-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date & Time</label>
+                                    <input type="datetime-local" id="booking-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Reason</label>
+                                    <input type="text" id="booking-reason" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                            </form>
+                        </div>
+                        <div class="panel">
+                            <h3>Upcoming Appointments</h3>
+                            <div id="appointments-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: MAP -->
+                <section id="map-view" class="view" style="height: 100%;">
+                    <div class="panel" style="height: 100%; display: flex; flex-direction: column;">
+                        <h3 class="mb-2">Live Hospital Layout</h3>
+                        <div id="map-container" style="flex: 1;"></div>
+                    </div>
+                </section>
+
+                <!-- VIEW 2: SMART TRIAGE -->
+                <section id="triage-view" class="view">
+                    <div class="split-layout">
+                        <!-- Left: New Entry -->
+                        <div class="panel entry-panel">
+                            <h3><i class="fas fa-user-plus"></i> New Patient Intake</h3>
+                            <form id="triage-form">
+                                <div class="form-group">
+                                    <label>Name</label>
+                                    <input type="text" id="t-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Age</label>
+                                    <input type="number" id="t-age" placeholder="35" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Symptoms (Natural Language)</label>
+                                    <textarea id="t-symptoms" rows="4"
+                                        placeholder="e.g. Sharp chest pain radiating to left arm, sweating..."
+                                        required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Vitals (Optional)</label>
+                                    <div class="vitals-input">
+                                        <input type="text" id="t-bp" placeholder="BP (120/80)">
+                                        <input type="text" id="t-hr" placeholder="HR (72)">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">
+                                    <i class="fas fa-magic"></i> AI Triage Analysis
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Right: AI Results & Queue -->
+                        <div class="panel results-panel">
+                            <h3>AI Triage Analysis</h3>
+                            <div id="triage-result-container" class="hidden">
+                                <div class="severity-badge" id="triage-badge">NORMAL</div>
+                                <div class="ai-score-ring" id="triage-score">0/10</div>
+
+                                <div id="triage-explain-container"></div> <!-- Explain Panel MOUNT POINT -->
+
+                                <div class="action-buttons">
+                                    <button class="btn btn-success" id="btn-admit">Admit to Queue</button>
+                                    <button class="btn btn-outline" id="btn-override">Override / Modify</button>
+                                </div>
+                            </div>
+
+                            <hr class="divider">
+
+                            <h3>Waiting Queue</h3>
+                            <ul id="triage-queue-list" class="queue-list">
+                                <!-- JS Populated -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 3: BED ALLOCATION -->
+                <section id="allocation-view" class="view">
+                    <div class="panel full-panel">
+                        <div class="allocation-header">
+                            <h3><i class="fas fa-project-diagram"></i> Context-Aware Bed Allocation</h3>
+                            <p class="subtitle">AI matches patient needs (infection risk, equipment) to room features.
+                            </p>
+                        </div>
+
+                        <div class="room-map-grid" id="room-grid">
+                            <!-- JS Populated Rooms -->
+                        </div>
+
+                        <!-- Allocation Modal (Hidden by default) -->
+                        <div id="allocation-modal" class="modal hidden">
+                            <div class="modal-content">
+                                <h4>Assign Room for: <span id="alloc-patient-name">...</span></h4>
+                                <div id="alloc-explain-container"></div>
+                                <div class="alloc-options" id="alloc-options-list">
+                                    <!-- List of rooms -->
+                                </div>
+                                <button class="btn btn-secondary"
+                                    onclick="document.getElementById('allocation-modal').classList.add('hidden')">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 4: DOCTOR WORKBENCH -->
+                <section id="doctor-view" class="view">
+                    <div class="doctor-layout">
+                        <!-- Patient List -->
+                        <div class="panel patient-list-panel">
+                            <h3>Assigned Patients</h3>
+                            <ul id="doc-patient-list" class="doc-list">
+                                <!-- JS Populated -->
+                            </ul>
+                        </div>
+
+                        <!-- Worksapce -->
+                        <div class="panel workspace-panel">
+                            <div class="workspace-header">
+                                <h3 id="doc-patient-header">Select a Patient</h3>
+                                <div class="ai-tools">
+                                    <button class="btn btn-sm btn-light"><i class="fas fa-brain"></i> AI Hints</button>
+                                </div>
+                            </div>
+
+                            <div id="doc-workspace-content" class="hidden">
+                                <div class="clinical-notes">
+                                    <label>Clinical Notes (Bullet Points)</label>
+                                    <textarea id="doc-notes" rows="6"
+                                        placeholder="- Patient presenting with..."></textarea>
+                                    <button class="btn btn-primary btn-sm" id="btn-gen-summary"><i
+                                            class="fas fa-magic"></i> Generate Summary & Plan</button>
+                                </div>
+
+                                <div id="doc-ai-output" class="ai-output hidden">
+                                    <h4>AI Generated Assessment</h4>
+                                    <div id="doc-summary-text"></div>
+                                </div>
+
+                                <div class="discharge-actions mt-4">
+                                    <button class="btn btn-outline" id="btn-discharge">Prepare Discharge</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW 5: PATIENT PORTAL -->
+                <section id="patient-portal-view" class="view">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <h3>Aura Patient Companion</h3>
+                            <p>Ask about your surgery, appointments, or recovery.</p>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="msg bot">Hello! I'm Aura. How can I help you today?</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Type your question...">
+                            <button id="btn-chat-send"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Script Loading -->
+    <!-- Note: type="module" allows us to use import/export syntax -->
+    <script type="module" src="js/app.js?v=2.3"></script>
+</body>
+
+</html>
